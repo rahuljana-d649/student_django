@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Search Student{% endblock title %}
+{% block body %}
+<div class="container mt-4">
+    <form class="row g-3" id="searchForm">
+      {% csrf_token %}
+      <h3>Search Student</h3>
+ 
+  <div class="col-md-6">
+    <label class="form-label">Select search Type</label><br>
+    <div>
+      <input type="radio" name="search_type" value="id">
+    <label>ID</label>
+
+    <input type="radio" name="search_type" value="email">
+    <label>Email</label>
+    </div>
+  </div>
+  <div class="col-md-6">
+    <label for="inputSearch" class="form-label">Enter Data according to Selected Type</label>
+    <input type="text" name="search_data" class="form-control" id="inputSearch" value="">
+  </div>
+
+
+  <div class="col-12">
+    <button type="button" class="btn btn-primary" id="btnSearch">Search</button>
+  </div>
+  </form>
+
+</div>
+
+<div id="msg"></div>
+
+<div class="container mt-4" id="result"></div>
+
+
+{% endblock body %}

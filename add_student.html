@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}{% if is_edit %}Update Student{% else %}Add Student{% endif %}{% endblock title %}
+{% block body %}
+<div class="container mt-4">
+    <form class="row g-3" id="studentForm">
+      {% csrf_token %}
+      <h3>{% if is_edit %}Update Student{% else %}Add Student{% endif %}</h3>
+  <div class="col-md-6">
+    <label for="inputId" class="form-label">ID</label>
+    <input type="text" name="student_id" class="form-control" id="inputId" 
+    value="{% if is_edit %}{{ student.student_id }}{% else %}{{ student_id }}{% endif %}" readonly>
+  </div>
+  <div class="col-md-6">
+    <label for="inputName" class="form-label">Name</label>
+    <input type="text" name="student_name" class="form-control" id="inputName" value="{{ student.student_name|default:'' }}">
+  </div>
+  <div class="col-md-6">
+    <label for="inputDob" class="form-label">DOB</label>
+    <input type="date" name="student_dob" class="form-control" id="inputDob" value="{{ student.student_dob|default:'' }}">
+  </div>
+  <div class="col-md-6">
+    <label class="form-label">Gender</label><br>
+    <div>
+      <input type="radio" name="student_gender" value="Male" {% if student.student_gender == "Male" %}checked{% endif %}>
+    <label>Male</label>
+
+    <input type="radio" name="student_gender" value="Female" {% if student.student_gender == "Female" %}checked{% endif %}>
+    <label>Female</label>
+    </div>
+  </div>
+  <div class="col-md-6">
+    <label for="inputMobile" class="form-label">Mobile</label>
+    <input type="text" name="student_mobile" class="form-control" id="inputMobile" value="{{ student.student_mobile|default:'' }}">
+  </div>
+
+  <div class="col-md-6">
+    <label for="inputEmail" class="form-label">Email</label>
+    <input type="text" name="student_email" class="form-control" id="inputEmail" value="{{ student.student_email|default:'' }}">
+  </div>
+  <div class="col-md-4">
+    <label for="inputState" class="form-label">State</label>
+    <select id="inputState" name="student_state" class="form-select">
+      <option value="">Select State</option>
+      <option value="West Bengal" {% if student.student_state == "West Bengal" %}selected{% endif %}>West Bengal</option>
+      <option value="Maharashtra" {% if student.student_state == "Maharashtra" %}selected{% endif %}>Maharashtra</option>
+      <option value="Tamilnadu" {% if student.student_state == "Tamilnadu" %}selected{% endif %}>Tamilnadu</option>
+    <option value="Gujrat" {% if student.student_state == "Gujrat" %}selected{% endif %}>Gujrat</option>
+    </select>
+  </div>
+
+  <div class="col-12">
+    <button type="button" class="btn btn-primary" id="btnRegister">{% if is_edit %}Update Student{% else %}Add Student{% endif %}</button>
+  </div>
+  </form>
+
+</div>
+
+<div id="msg"></div>
+
+
+</div>
+
+{% endblock body %}

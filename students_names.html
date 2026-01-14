@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Student Names{% endblock title %}
+{% block body %}
+<div class="container mt-4">
+    <form class="row g-3" id="namesForm">
+      {% csrf_token %}
+      <h3>Student Names</h3>
+
+  <div class="col-md-4">
+    <label for="selectName" class="form-label">State</label>
+    <select id="selectName" name="student_name" class="form-select">
+      <option value="">Select Name</option>
+      {% for student in students %}
+      <option value="{{ student.student_id }}">{{ student.student_name }}</option>
+      {% endfor %}
+
+    </select>
+    
+  </div>
+
+</div>
+
+
+<div id="student_details" class="container mt-4"></div>
+
+{% endblock body %}

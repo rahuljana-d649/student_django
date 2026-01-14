@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}View Students{% endblock title %}
+{% block body %}
+
+<div class="container mt-4">
+    <h3>All Students</h3>
+
+    <table class="table">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Name</th>
+      <th>DOB</th>
+      <th>Gender</th>
+      <th>Mobile</th>
+      <th>Email</th>
+      <th>State</th>
+      <th>Edit</th>
+      <th>Delete</th>
+
+    </tr>
+  </thead>
+  {% for student in students %}
+  <tbody>
+    <tr>
+      <td>{{ student.student_id }}</td>
+      <td>{{ student.student_name }}</td>
+      <td>{{ student.student_dob }}</td>
+      <td>{{ student.student_gender }}</td>
+      <td>{{ student.student_mobile }}</td>
+      <td>{{ student.student_email }}</td>
+      <td>{{ student.student_state }}</td>
+      <td><a href={% url 'edit_student' student.student_id %} class="btn btn-primary btn-sm">Edit</a></td>
+      <td><a href={% url 'delete_student' student.student_id %} class="btn btn-danger btn-sm" onclick="return confirm('Are you sure?');">Delete</a></td>
+      
+    </tr>
+
+  </tbody>
+  {% endfor %}
+</table>
+
+</div>
+
+{% endblock body %}
